@@ -1,0 +1,178 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Arjun Mehta",
+      "phone": "+91 98765 43210",
+      "email": "arjun@venturecap.in",
+      "instagram": "@arjunmehta_vc",
+      "linkedin": "linkedin.com/in/arjunmehta",
+      "company": "VentureCap India",
+      "role": "Partner",
+      "personType": "Investor",
+      "metWhere": "TechSparks 2024",
+      "conversationSummary": "Discussed Series A landscape in India, his portfolio companies, and interest in B2B SaaS. Actively deploying $500K–2M tickets.",
+      "keyPoints": "Interested in B2B SaaS, edtech, fintech. Portfolio of 12 startups.",
+      "followUps": "Send Ekthaa pitch deck by end of month",
+      "futureValue": [
+        "Funding",
+        "Mentorship",
+        "Partnerships"
+      ],
+      "tags": [
+        "Investor",
+        "VC",
+        "SaaS",
+        "B2B",
+        "Funding"
+      ],
+      "dateAdded": "2025-01-15",
+      "lastInteraction": "2025-01-15"
+    },
+    {
+      "id": "2",
+      "name": "Priya Sharma",
+      "phone": "+91 99887 76655",
+      "email": "priya@buildfast.co",
+      "instagram": "@priya.builds",
+      "linkedin": "linkedin.com/in/priyasharma",
+      "company": "BuildFast",
+      "role": "Co-Founder & CTO",
+      "personType": "Founder",
+      "metWhere": "YC India Meetup",
+      "conversationSummary": "Building a no-code tool for SMEs. Discussed tech stack, hiring challenges, potential partnership with Ekthaa.",
+      "keyPoints": "Expert in React, Node.js, PostgreSQL. Team of 6 engineers.",
+      "followUps": "Explore API integration possibility",
+      "futureValue": [
+        "Tech help",
+        "Hiring",
+        "Partnerships"
+      ],
+      "tags": [
+        "Founder",
+        "Tech",
+        "No-code",
+        "SaaS",
+        "Partnership"
+      ],
+      "dateAdded": "2025-01-20",
+      "lastInteraction": "2025-01-22"
+    },
+    {
+      "id": "3",
+      "name": "Rahul Gupta",
+      "phone": "+91 98123 45678",
+      "email": "rahul@clickads.in",
+      "instagram": "@rahulg_marketing",
+      "linkedin": "linkedin.com/in/rahulgupta",
+      "company": "ClickAds",
+      "role": "Performance Marketing Lead",
+      "personType": "Marketing Professional",
+      "metWhere": "LinkedIn DM",
+      "conversationSummary": "Reached out after seeing my content. Specializes in D2C performance marketing, Meta and Google ads.",
+      "keyPoints": "Managed 2Cr+ monthly ad spend. Strong in D2C, fashion, lifestyle brands.",
+      "followUps": "Send monthly active user stats for a proposal",
+      "futureValue": [
+        "Marketing",
+        "Sales"
+      ],
+      "tags": [
+        "Marketing",
+        "Ads",
+        "D2C",
+        "Growth",
+        "Meta"
+      ],
+      "dateAdded": "2025-02-01",
+      "lastInteraction": "2025-02-03"
+    },
+    {
+      "id": "4",
+      "name": "Sneha Joshi",
+      "phone": "+91 91234 56789",
+      "email": "sneha@iitb.ac.in",
+      "instagram": "@sneha.joshi_",
+      "linkedin": "linkedin.com/in/snehajoshi",
+      "company": "IIT Bombay",
+      "role": "CS Final Year",
+      "personType": "Student",
+      "metWhere": "E-Cell IIT Bombay",
+      "conversationSummary": "Super sharp student, interested in product roles at early-stage startups. Discussed Ekthaa roadmap and internship.",
+      "keyPoints": "Built 3 side projects, strong Python and React. Wants PM role.",
+      "followUps": "Share internship details once applications open",
+      "futureValue": [
+        "Hiring"
+      ],
+      "tags": [
+        "Intern",
+        "Student",
+        "PM",
+        "Tech",
+        "IIT"
+      ],
+      "dateAdded": "2025-02-10",
+      "lastInteraction": "2025-02-10"
+    },
+    {
+      "name": "tarun",
+      "phone": "9512364859",
+      "email": "",
+      "instagram": "",
+      "linkedin": "",
+      "company": "",
+      "role": "",
+      "personType": "",
+      "metWhere": "",
+      "conversationSummary": "",
+      "keyPoints": "",
+      "followUps": "",
+      "futureValue": [],
+      "tags": [],
+      "dateAdded": "2026-02-15",
+      "lastInteraction": "2026-02-15",
+      "id": "7bcd9396-4cb9-4bd4-a9ca-4c977f815d43"
+    },
+    {
+      "name": "tarun",
+      "phone": "9512364859",
+      "email": "",
+      "instagram": "",
+      "linkedin": "",
+      "company": "",
+      "role": "",
+      "personType": "",
+      "metWhere": "",
+      "conversationSummary": "",
+      "keyPoints": "",
+      "followUps": "",
+      "futureValue": [],
+      "tags": [],
+      "dateAdded": "2026-02-15",
+      "lastInteraction": "2026-02-15",
+      "id": "3a6fb954-675b-42d3-b2cd-b59a3884f55f"
+    },
+    {
+      "name": "priya",
+      "phone": "9512364859",
+      "email": "priya@gmail.com",
+      "instagram": "@priya",
+      "linkedin": "priyalinkedin",
+      "company": "okproiya",
+      "role": "CTO",
+      "personType": "Founder",
+      "metWhere": "College",
+      "conversationSummary": "",
+      "keyPoints": "",
+      "followUps": "samrttt",
+      "futureValue": [
+        "Funding"
+      ],
+      "tags": [
+        "SaaS"
+      ],
+      "dateAdded": "2026-02-15",
+      "lastInteraction": "2026-02-15",
+      "id": "47e965ef-cb3a-4797-bb02-087814fe4c8b"
+    }
+  ]
+}

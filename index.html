@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #080b12;
+      --bg1: #0d1117;
+      --bg2: #111827;
+      --border: rgba(255, 255, 255, 0.06);
+      --border2: rgba(255, 255, 255, 0.12);
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --dim: #334155;
+      --accent: #6366f1;
+      --accent2: #818cf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Geist', system-ui, sans-serif;
+      --r: 12px;
+      --r2: 18px;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow: hidden
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--dim);
+      border-radius: 2px
+    }
+
+    button {
+      font-family: var(--sans);
+      cursor: pointer;
+      border: none;
+      outline: none
+    }
+
+    input,
+    textarea,
+    select {
+      font-family: var(--sans);
+      outline: none
+    }
+
+    #app {
+      display: flex;
+      height: 100vh
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 232px;
+      flex-shrink: 0;
+      background: var(--bg1);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 0 10px 20px
+    }
+
+    .logo-wrap {
+      padding: 22px 12px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px
+    }
+
+    .logo-name {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: var(--text)
+    }
+
+    .logo-tag {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      background: none;
+      width: 100%;
+      text-align: left;
+      transition: all .15s;
+      margin-bottom: 2px
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .nav-btn.active {
+      color: var(--accent2);
+      background: rgba(99, 102, 241, .12)
+    }
+
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: .7
+    }
+
+    .nav-btn.active svg {
+      opacity: 1
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 14px 12px 0;
+      border-top: 1px solid var(--border)
+    }
+
+    .vault-pill {
+      background: rgba(99, 102, 241, .08);
+      border: 1px solid rgba(99, 102, 241, .2);
+      border-radius: 10px;
+      padding: 10px 12px
+    }
+
+    .vault-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent2);
+      line-height: 1
+    }
+
+    .vault-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      letter-spacing: .5px
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column
+    }
+
+    .topbar {
+      height: 55px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 26px;
+      gap: 12px;
+      background: var(--bg1)
+    }
+
+    .topbar-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--text);
+      flex: 1
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s;
+      cursor: pointer
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none
+    }
+
+    .btn-primary:hover {
+      background: #4f52d9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, .3)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border2)
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, .2)
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, .1);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, .2)
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 12px
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      transition: border-color .15s
+    }
+
+    .card-hover:hover {
+      border-color: var(--border2)
+    }
+
+    /* Form */
+    .field {
+      margin-bottom: 14px
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 5px
+    }
+
+    .inp {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 9px 13px;
+      color: var(--text);
+      font-size: 13px;
+      transition: border-color .15s
+    }
+
+    .inp:focus {
+      border-color: var(--accent)
+    }
+
+    .inp::placeholder {
+      color: var(--dim)
+    }
+
+    textarea.inp {
+      resize: vertical;
+      min-height: 78px
+    }
+
+    select.inp {
+      appearance: none;
+      cursor: pointer
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(99, 102, 241, .12);
+      color: var(--accent2)
+    }
+
+    .tag-g {
+      background: rgba(16, 185, 129, .1);
+      color: #34d399
+    }
+
+    .chip {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border2);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: var(--sans)
+    }
+
+    .chip:hover,
+    .chip.on {
+      border-color: var(--accent);
+      color: var(--accent2);
+      background: rgba(99, 102, 241, .1)
+    }
+
+    /* Grid */
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .g4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    .gc2 {
+      grid-column: 1/-1
+    }
+
+    /* Stats */
+    .sc {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 18px 20px
+    }
+
+    .sc-n {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1
+    }
+
+    .sc-l {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    /* Avatar */
+    .av {
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: var(--serif);
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+      color: #fff
+    }
+
+    /* Contact rows */
+    .crow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 17px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .12s
+    }
+
+    .crow:last-child {
+      border-bottom: none
+    }
+
+    .crow:hover {
+      background: rgba(255, 255, 255, .025)
+    }
+
+    /* Search */
+    .srch-wrap {
+      position: relative;
+      flex: 1
+    }
+
+    .srch-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+      pointer-events: none
+    }
+
+    .srch-inp {
+      padding-left: 36px !important
+    }
+
+    /* Detail */
+    .d-hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, .08), rgba(67, 56, 202, .04));
+      border: 1px solid rgba(99, 102, 241, .15);
+      border-radius: var(--r2);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px
+    }
+
+    .d-sec {
+      padding: 16px 18px
+    }
+
+    .d-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--dim);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px
+    }
+
+    .d-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #94a3b8
+    }
+
+    /* Chat */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 55px)
+    }
+
+    .chat-sugg {
+      padding: 16px 26px 0;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .sug-btn {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+      font-family: var(--sans)
+    }
+
+    .sug-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent2);
+      background: rgba(99, 102, 241, .08)
+    }
+
+    .chat-msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .cr {
+      display: flex;
+      gap: 9px;
+      align-items: flex-end
+    }
+
+    .cr.user {
+      flex-direction: row-reverse
+    }
+
+    .cav {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .cav.ai {
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+      color: #fff
+    }
+
+    .cav.user {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      color: var(--muted)
+    }
+
+    .cbub {
+      max-width: 74%;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word
+    }
+
+    .cbub.ai {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 3px
+    }
+
+    .cbub.user {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 3px
+    }
+
+    .chat-bar {
+      padding: 14px 26px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 9px
+    }
+
+    .chat-inp {
+      flex: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--r);
+      padding: 10px 15px;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color .15s
+    }
+
+    .chat-inp:focus {
+      border-color: var(--accent)
+    }
+
+    .chat-inp::placeholder {
+      color: var(--dim)
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r);
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: #4f52d9;
+      transform: translateY(-1px)
+    }
+
+    .send-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .typing span {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: var(--muted);
+      border-radius: 50%;
+      margin: 0 2px;
+      animation: bob 1.2s infinite
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    @keyframes bob {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0)
+      }
+
+      30% {
+        transform: translateY(-4px)
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--r);
+      padding: 11px 17px;
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all .25s;
+      z-index: 999;
+      pointer-events: none;
+      max-width: 280px
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .toast.ok {
+      border-left: 3px solid var(--green)
+    }
+
+    .toast.err {
+      border-left: 3px solid var(--red)
+    }
+
+    /* Form sections */
+    .fsec {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 18px 20px;
+      margin-bottom: 14px
+    }
+
+    .fsec-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dim);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px
+    }
+
+    /* Empty */
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted)
+    }
+
+    .empty-t {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dim);
+      margin-top: 8px
+    }
+
+    .empty-s {
+      font-size: 12px;
+      margin-top: 3px
+    }
+
+    /* DB viewer */
+    .db-wrap {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 18px;
+      overflow: auto;
+      max-height: 400px
+    }
+
+    .db-wrap pre {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: 'Geist Mono', monospace;
+      white-space: pre-wrap
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .fade {
+      animation: up .25s ease forwards
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo-wrap">
+        <div class="logo-name">ConnectVault</div>
+        <div class="logo-tag">Relationship Intelligence</div>
+      </div>
+      <button class="nav-btn active" id="nav-dashboard" onclick="go('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        Dashboard
+      </button>
+      <button class="nav-btn" id="nav-contacts" onclick="go('contacts')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        Contacts
+      </button>
+      <button class="nav-btn" id="nav-add" onclick="openAdd()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg>
+        Add Contact
+      </button>
+      <button class="nav-btn" id="nav-ai" onclick="go('ai')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        AI Assistant
+      </button>
+      <div class="sidebar-foot">
+        <div class="vault-pill">
+          <div class="vault-num" id="vcnt">0</div>
+          <div class="vault-lbl">People in Vault</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="tbar-title">Dashboard</div>
+        <div id="tbar-actions"></div>
+      </div>
+      <div class="content fade" id="content"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast-el"></div>
+
+  <script>
+    // ══════════════════════════════════════════════════════
+    // DATABASE — uses FastAPI backend at http://localhost:8000
+    // ══════════════════════════════════════════════════════
+
+    const API_BASE = 'http://localhost:8000';
+    let contactsCache = [];
+
+    // Get contacts from backend API
+    async function getContacts() {
+      try {
+        const res = await fetch(`${API_BASE}/contacts`);
+        if (res.ok) {
+          contactsCache = await res.json();
+          return contactsCache;
+        }
+      } catch (e) {
+        console.error('Failed to fetch contacts:', e);
+      }
+      return contactsCache;
+    }
+
+    // Save contact to backend API
+    async function saveContact(contact, isUpdate = false, contactId = null) {
+      try {
+        const url = isUpdate ? `${API_BASE}/contacts/${contactId}` : `${API_BASE}/contacts`;
+        const method = isUpdate ? 'PUT' : 'POST';
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(contact)
+        });
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (e) {
+        console.error('Failed to save contact:', e);
+      }
+      return null;
+    }
+
+    // Delete contact from backend API
+    async function deleteContact(contactId) {
+      try {
+        const res = await fetch(`${API_BASE}/contacts/${contactId}`, {
+          method: 'DELETE'
+        });
+        return res.ok;
+      } catch (e) {
+        console.error('Failed to delete contact:', e);
+      }
+      return false;
+    }
+
+    // Update contact count in sidebar
+    async function updateContactCount() {
+      const contacts = await getContacts();
+      document.getElementById('vcnt').textContent = contacts.length;
+    }
+
+    // ══════════════════════════════════════════════════════
+    // STATE
+    // ══════════════════════════════════════════════════════
+    let view = 'dashboard';
+    let selectedId = null;
+    let editingId = null;
+    let chatHistory = [];
+    let chatLoading = false;
+    let filterTag = 'All';
+
+    const FVALS = ['Funding', 'Hiring', 'Sales', 'Partnerships', 'Mentorship', 'Marketing', 'Tech help'];
+    const PTYPES = ['Founder', 'Investor', 'Student', 'Business Owner', 'Influencer', 'Marketing Professional', 'Developer', 'Designer', 'Recruiter', 'Other'];
+    const MWHERE = ['Event', 'College', 'LinkedIn DM', 'Instagram DM', 'Referral', 'Call', 'Conference', 'Stall', 'Online Community', 'Other'];
+
+    // ══════════════════════════════════════════════════════
+    // NAVIGATION
+    // ══════════════════════════════════════════════════════
+    function go(v) {
+      view = v;
+      ['dashboard', 'contacts', 'add', 'ai', 'db'].forEach(x => {
+        const el = document.getElementById('nav-' + x);
+        if (el) el.classList.toggle('active', x === v || (x === 'add' && (v === 'add' || v === 'edit')));
+      });
+      const titles = { dashboard: 'Dashboard', contacts: 'Contacts', add: 'Add Contact', edit: 'Edit Contact', ai: 'AI Assistant', db: 'Database (JSON)', detail: '' };
+      if (v !== 'detail') {
+        document.getElementById('tbar-title').textContent = titles[v] || '';
+        document.getElementById('tbar-actions').innerHTML = '';
+      }
+      const ct = document.getElementById('content');
+      ct.className = 'content fade';
+      renderView(ct);
+    }
+
+    function openAdd() { editingId = null; go('add'); }
+    function openEdit(id) { editingId = id; view = 'edit'; go('edit'); }
+
+    async function openDetail(id) {
+      selectedId = id;
+      const contacts = await getContacts();
+      const p = contacts.find(c => c.id === id);
+      view = 'detail';
+      document.getElementById('tbar-title').textContent = p ? p.name : '';
+      document.getElementById('tbar-actions').innerHTML = `
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-ghost btn-sm" onclick="go('contacts')">← Back</button>
+      <button class="btn btn-ghost btn-sm" onclick="openEdit('${id}')">Edit</button>
+      <button class="btn btn-danger btn-sm" onclick="delContact('${id}')">Delete</button>
+    </div>`;
+      const ct = document.getElementById('content');
+      ct.className = 'content fade';
+      await renderDetail(ct);
+    }
+
+    async function renderView(ct) {
+      if (view === 'dashboard') await renderDash(ct);
+      else if (view === 'contacts') await renderContacts(ct);
+      else if (view === 'detail') await renderDetail(ct);
+      else if (view === 'add' || view === 'edit') await renderAdd(ct);
+      else if (view === 'ai') renderAI(ct);
+      else if (view === 'db') renderDB(ct);
+    }
+
+    // ══════════════════════════════════════════════════════
+    // DASHBOARD
+    // ══════════════════════════════════════════════════════
+    async function renderDash(ct) {
+      const contacts = await getContacts();
+      const s = {
+        total: contacts.length,
+        investors: contacts.filter(c => c.personType === 'Investor').length,
+        founders: contacts.filter(c => c.personType === 'Founder').length,
+        followUps: contacts.filter(c => c.followUps && c.followUps.trim()).length,
+      };
+      ct.innerHTML = `
+  <div class="g4" style="margin-bottom:22px">
+    <div class="sc"><div class="sc-n" style="color:#818cf8">${s.total}</div><div class="sc-l">Total Contacts</div></div>
+    <div class="sc"><div class="sc-n" style="color:#34d399">${s.investors}</div><div class="sc-l">Investors</div></div>
+    <div class="sc"><div class="sc-n" style="color:#60a5fa">${s.founders}</div><div class="sc-l">Founders</div></div>
+    <div class="sc"><div class="sc-n" style="color:#fbbf24">${s.followUps}</div><div class="sc-l">Follow-ups</div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Recent Contacts</div>
+      <div class="card card-hover" style="overflow:hidden">${contacts.slice(0, 5).map(cRow).join('') || emptyEl('No contacts yet', 'Add your first contact')}</div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Pending Follow-ups</div>
+      <div class="card card-hover" style="overflow:hidden">${contacts.filter(c => c.followUps && c.followUps.trim()).slice(0, 5).map(fuRow).join('') || emptyEl('All clear!', 'No pending follow-ups')}</div>
+    </div>
+  </div>`;
+    }
+
+    function cRow(c) {
+      return `<div class="crow" onclick="openDetail('${c.id}')">
+    <div class="av" style="width:40px;height:40px">${(c.name || '?')[0].toUpperCase()}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div>
+      <div style="font-size:12px;color:var(--muted)">${esc(c.role || '')}${c.company ? ' · ' + esc(c.company) : ''}</div>
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:130px">
+      ${(c.futureValue || []).slice(0, 2).map(v => `<span class="tag tag-g" style="font-size:10px">${v}</span>`).join('')}
+    </div>
+  </div>`;
+    }
+
+    function fuRow(c) {
+      return `<div class="crow" onclick="openDetail('${c.id}')">
+    <div class="av" style="width:36px;height:36px;font-size:14px">${(c.name || '?')[0]}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px;font-weight:600">${esc(c.name)}</div>
+      <div style="font-size:11px;color:#d97706;margin-top:2px">↳ ${esc(c.followUps)}</div>
+    </div>
+  </div>`;
+    }
+
+    // ══════════════════════════════════════════════════════
+    // CONTACTS — search works by NOT rebuilding the whole
+    // page on input, only rebuilding the list div
+    // ══════════════════════════════════════════════════════
+    async function renderContacts(ct) {
+      document.getElementById('tbar-actions').innerHTML = `<button class="btn btn-primary btn-sm" onclick="openAdd()">+ Add Contact</button>`;
+      const contacts = await getContacts();
+      const allTags = ['All', ...new Set(contacts.flatMap(c => c.tags || []))];
+
+      ct.innerHTML = `
+  <div style="display:flex;gap:10px;margin-bottom:12px">
+    <div class="srch-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="inp srch-inp" id="csrch" placeholder="Search name, role, company, tag…" oninput="doSearch(this.value)">
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px" id="tag-bar">
+    ${allTags.map(t => `<button class="chip${filterTag === t ? ' on' : ''}" onclick="setFilter('${t.replace(/'/g, "\\'")}')">${esc(t)}</button>`).join('')}
+  </div>
+  <div class="card card-hover" style="overflow:hidden" id="clist">${buildRows('', contacts)}</div>`;
+    }
+
+    // Build filtered rows WITHOUT touching the search input
+    function buildRows(q, contacts) {
+      const ql = (q || '').toLowerCase().trim();
+      const list = contacts.filter(c => {
+        const mq = !ql
+          || (c.name || '').toLowerCase().includes(ql)
+          || (c.company || '').toLowerCase().includes(ql)
+          || (c.role || '').toLowerCase().includes(ql)
+          || (c.personType || '').toLowerCase().includes(ql)
+          || (c.tags || []).some(t => t.toLowerCase().includes(ql))
+          || (c.phone || '').toLowerCase().includes(ql)
+          || (c.email || '').toLowerCase().includes(ql);
+        const mf = filterTag === 'All' || (c.tags || []).includes(filterTag);
+        return mq && mf;
+      });
+      return list.length ? list.map(cRow).join('') : emptyEl('No contacts found', 'Try a different search or filter');
+    }
+
+    // Called on every keypress — only updates #clist, never touches the input
+    async function doSearch(val) {
+      const contacts = await getContacts();
+      const el = document.getElementById('clist');
+      if (el) el.innerHTML = buildRows(val, contacts);
+    }
+
+    async function setFilter(tag) {
+      filterTag = tag;
+      // Rebuild just the tag bar and list, not the search input
+      const tagBar = document.getElementById('tag-bar');
+      const contacts = await getContacts();
+      const allTags = ['All', ...new Set(contacts.flatMap(c => c.tags || []))];
+      if (tagBar) tagBar.innerHTML = allTags.map(t => `<button class="chip${filterTag === t ? ' on' : ''}" onclick="setFilter('${t.replace(/'/g, "\\'")}')">${esc(t)}</button>`).join('');
+      const q = document.getElementById('csrch')?.value || '';
+      const el = document.getElementById('clist');
+      if (el) el.innerHTML = buildRows(q, contacts);
+    }
+
+    // ══════════════════════════════════════════════════════
+    // DETAIL VIEW
+    // ══════════════════════════════════════════════════════
+    async function renderDetail(ct) {
+      const contacts = await getContacts();
+      const p = contacts.find(c => c.id === selectedId);
+      if (!p) { go('contacts'); return; }
+      const info = [['📱', p.phone], ['📧', p.email], ['📸', p.instagram], ['💼', p.linkedin]].filter(([, v]) => v && v.trim());
+      ct.innerHTML = `
+  <div class="d-hero">
+    <div class="av" style="width:60px;height:60px;font-size:22px;border-radius:14px">${(p.name || '?')[0]}</div>
+    <div style="flex:1">
+      <div style="font-family:var(--serif);font-size:24px;line-height:1.1">${esc(p.name)}</div>
+      <div style="color:var(--muted);font-size:13px;margin-top:3px">${esc(p.role || '')}${p.company ? ' · ' + esc(p.company) : ''}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:9px">
+        <span class="tag">${esc(p.personType || 'Contact')}</span>
+        ${(p.tags || []).slice(0, 5).map(t => `<span class="tag" style="background:rgba(255,255,255,.05);color:var(--muted)">${esc(t)}</span>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="d-sec">
+      <div class="d-lbl">Contact Info</div>
+      ${info.map(([i, v]) => `<div class="d-row"><span>${i}</span><span>${esc(v)}</span></div>`).join('') || '<span style="color:var(--dim);font-size:13px">No contact info added</span>'}
+    </div></div>
+    <div class="card"><div class="d-sec">
+      <div class="d-lbl">Relationship</div>
+      <div class="d-row"><span>🤝</span><span>Met at <strong style="color:var(--text)">${esc(p.metWhere || '—')}</strong></span></div>
+      <div class="d-row"><span>📅</span><span>Added ${esc(p.dateAdded || '—')}</span></div>
+      <div class="d-row"><span>⏱</span><span>Last contact ${esc(p.lastInteraction || '—')}</span></div>
+    </div></div>
+    <div class="card gc2"><div class="d-sec">
+      <div class="d-lbl">Conversation Summary</div>
+      <p style="font-size:14px;color:#94a3b8;line-height:1.75">${esc(p.conversationSummary || '—')}</p>
+      ${p.keyPoints ? `<div style="margin-top:11px;padding:9px 13px;background:rgba(99,102,241,.07);border-radius:9px;font-size:13px;color:#818cf8"><strong>Key Points:</strong> ${esc(p.keyPoints)}</div>` : ''}
+    </div></div>
+    ${p.followUps && p.followUps.trim() ? `
+    <div class="card gc2" style="border-color:rgba(245,158,11,.2);background:rgba(245,158,11,.03)"><div class="d-sec">
+      <div class="d-lbl" style="color:#b45309">⚡ Pending Follow-up</div>
+      <p style="font-size:14px;color:#fbbf24">${esc(p.followUps)}</p>
+    </div></div>`: ''}
+    <div class="card"><div class="d-sec">
+      <div class="d-lbl">Can Help With</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${(p.futureValue || []).map(v => `<span class="tag tag-g">${esc(v)}</span>`).join('') || '<span style="color:var(--dim);font-size:13px">—</span>'}</div>
+    </div></div>
+  </div>`;
+    }
+
+    // ══════════════════════════════════════════════════════
+    // ADD / EDIT
+    // ══════════════════════════════════════════════════════
+    async function renderAdd(ct) {
+      const contacts = await getContacts();
+      const p = editingId ? (contacts.find(x => x.id === editingId) || {}) : {};
+      ct.innerHTML = `
+  <div style="max-width:700px">
+  <div style="margin-bottom:20px">
+    <div style="font-family:var(--serif);font-size:22px">${editingId ? 'Update contact' : 'New contact'}</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:2px">${editingId ? 'Make your changes and save.' : 'Fill in what you know — you can edit anytime.'}</div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-title">Basic Info</div>
+    <div class="g2">
+      <div class="field"><label>Full Name *</label><input id="f-name" class="inp" value="${esc(p.name)}" placeholder="Tarun Meharda"/></div>
+      <div class="field"><label>Phone</label><input id="f-phone" class="inp" value="${esc(p.phone)}" placeholder="+91 98765 43210"/></div>
+      <div class="field"><label>Email</label><input id="f-email" class="inp" value="${esc(p.email)}" placeholder="tarun@company.com"/></div>
+      <div class="field"><label>Instagram</label><input id="f-instagram" class="inp" value="${esc(p.instagram)}" placeholder="@username"/></div>
+      <div class="field"><label>LinkedIn</label><input id="f-linkedin" class="inp" value="${esc(p.linkedin)}" placeholder="linkedin.com/in/…"/></div>
+      <div class="field"><label>Company</label><input id="f-company" class="inp" value="${esc(p.company)}" placeholder="Company / Startup"/></div>
+      <div class="field"><label>Role</label><input id="f-role" class="inp" value="${esc(p.role)}" placeholder="Founder, CTO…"/></div>
+      <div class="field">
+        <label>Person Type</label>
+        <select id="f-personType" class="inp">
+          <option value="">Select type…</option>
+          ${PTYPES.map(t => `<option value="${t}"${(p.personType || '') === t ? ' selected' : ''}>${t}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field gc2">
+        <label>Where did you meet?</label>
+        <select id="f-metWhere" class="inp">
+          <option value="">Select…</option>
+          ${MWHERE.map(t => `<option value="${t}"${(p.metWhere || '') === t ? ' selected' : ''}>${t}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-title">Context</div>
+    <div class="field"><label>Conversation Summary</label><textarea id="f-summary" class="inp" placeholder="What did you discuss? What makes them interesting?">${esc(p.conversationSummary)}</textarea></div>
+    <div class="field"><label>Key Points</label><textarea id="f-keypoints" class="inp" style="min-height:60px" placeholder="Skills, insights, facts to remember">${esc(p.keyPoints)}</textarea></div>
+    <div class="field" style="margin-bottom:0"><label>Follow-ups / Promises</label><input id="f-followups" class="inp" value="${esc(p.followUps)}" placeholder="What needs to happen next?"/></div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-title">Future Value &amp; Tags</div>
+    <label style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:8px">Can help with</label>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px" id="fv-wrap">
+      ${FVALS.map(v => `<button type="button" class="chip${(p.futureValue || []).includes(v) ? ' on' : ''}" data-fv="${v}" onclick="this.classList.toggle('on')">${v}</button>`).join('')}
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label>Tags <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0">(comma-separated)</span></label>
+      <input id="f-tags" class="inp" value="${esc((p.tags || []).join(', '))}" placeholder="AI, SaaS, Investor, Retail…"/>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:9px;padding-bottom:32px">
+    <button class="btn btn-primary" onclick="doSave()">${editingId ? 'Save Changes' : 'Add to Vault'}</button>
+    <button class="btn btn-ghost" onclick="doCancel()">Cancel</button>
+  </div>
+  </div>`;
+    }
+
+    function gv(id) { return (document.getElementById(id)?.value || '').trim(); }
+    function esc(v) { return (v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    async function doSave() {
+      const name = gv('f-name');
+      if (!name) { showToast('Name is required', 'err'); document.getElementById('f-name')?.focus(); return; }
+
+      const futureValue = [...document.querySelectorAll('#fv-wrap .chip.on')].map(b => b.dataset.fv);
+      const tags = gv('f-tags').split(',').map(t => t.trim()).filter(Boolean);
+
+      const rec = {
+        name,
+        phone: gv('f-phone'),
+        email: gv('f-email'),
+        instagram: gv('f-instagram'),
+        linkedin: gv('f-linkedin'),
+        company: gv('f-company'),
+        role: gv('f-role'),
+        personType: gv('f-personType'),
+        metWhere: gv('f-metWhere'),
+        conversationSummary: gv('f-summary'),
+        keyPoints: gv('f-keypoints'),
+        followUps: gv('f-followups'),
+        futureValue,
+        tags,
+      };
+
+      const result = await saveContact(rec, !!editingId, editingId);
+      if (result) {
+        showToast(editingId ? 'Contact updated ✓' : 'Added to vault ✓', 'ok');
+        await updateContactCount();
+        editingId = null;
+        go('contacts');
+      } else {
+        showToast('Failed to save contact', 'err');
+      }
+    }
+
+    function doCancel() { editingId = null; go('contacts'); }
+
+    async function delContact(id) {
+      if (!confirm('Delete this contact?')) return;
+      const success = await deleteContact(id);
+      if (success) {
+        await updateContactCount();
+        selectedId = null;
+        showToast('Contact deleted', 'ok');
+        go('contacts');
+      } else {
+        showToast('Failed to delete contact', 'err');
+      }
+    }
+
+    // ══════════════════════════════════════════════════════
+    // DATABASE VIEWER — shows raw JSON
+    // ══════════════════════════════════════════════════════
+    function renderDB(ct) {
+      const db = dbRead();
+      const json = JSON.stringify(db, null, 2);
+      ct.innerHTML = `
+  <div style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-family:var(--serif);font-size:20px">Raw Database (JSON)</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">This is the live JSON stored in localStorage — same structure as db.json</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="copyDB()">Copy JSON</button>
+      <button class="btn btn-danger btn-sm" onclick="resetDB()">Reset to Seed</button>
+    </div>
+  </div>
+  <div class="db-wrap">
+    <pre id="db-json">${esc(json)}</pre>
+  </div>
+  <div style="margin-top:12px;font-size:12px;color:var(--dim)">
+    ${getContacts().length} contacts · Last updated: ${new Date().toLocaleString()}
+  </div>`;
+    }
+
+    function copyDB() {
+      const json = JSON.stringify(dbRead(), null, 2);
+      navigator.clipboard.writeText(json).then(() => showToast('JSON copied to clipboard', 'ok'));
+    }
+
+    function resetDB() {
+      if (!confirm('Reset to seed data? All custom contacts will be lost.')) return;
+      dbWrite(JSON.parse(JSON.stringify(SEED_DB)));
+      document.getElementById('vcnt').textContent = SEED_DB.contacts.length;
+      showToast('Database reset to seed data', 'ok');
+      renderDB(document.getElementById('content'));
+    }
+
+    // ══════════════════════════════════════════════════════
+    // AI CHAT — reads directly from JSON db
+    // ══════════════════════════════════════════════════════
+    const SUGGS = [
+      'Who can help me raise funding?',
+      'Find tech people I met recently',
+      'Who should I follow up with?',
+      'Show me all investors',
+      'Who can help with marketing?',
+      'Any startup founders I know?',
+    ];
+
+    function renderAI(ct) {
+      ct.style.padding = '0';
+      ct.innerHTML = `
+  <div class="chat-wrap">
+    <div class="chat-sugg">${SUGGS.map(s => `<button class="sug-btn" onclick="fillChat(this)">${esc(s)}</button>`).join('')}</div>
+    <div class="chat-msgs" id="cmsgs">
+      ${chatHistory.length ? chatHistory.map(bubble).join('') : `
+      <div style="margin:auto;text-align:center;padding:40px 20px">
+        <div style="font-family:var(--serif);font-size:26px;color:var(--dim);margin-bottom:6px">Ask me anything</div>
+        <div style="font-size:13px;color:var(--muted)">about the ${getContacts().length} people in your vault</div>
+      </div>`}
+    </div>
+    <div class="chat-bar">
+      <input class="chat-inp" id="cinp" placeholder="Who can help me with… / Tarun Meharda ka number?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"/>
+      <button class="send-btn" id="sbtn" onclick="sendChat()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>`;
+      scrollChat();
+    }
+
+    function bubble(m) {
+      return `<div class="cr ${m.role}">
+    <div class="cav ${m.role}">${m.role === 'ai' ? '✦' : 'U'}</div>
+    <div class="cbub ${m.role}">${m.content}</div>
+  </div>`;
+    }
+
+    function fillChat(btn) {
+      const i = document.getElementById('cinp');
+      if (i) { i.value = btn.textContent.trim(); i.focus(); }
+    }
+
+    function scrollChat() {
+      setTimeout(() => { const el = document.getElementById('cmsgs'); if (el) el.scrollTop = el.scrollHeight; }, 60);
+    }
+
+    async function sendChat() {
+      if (chatLoading) return;
+      const inp = document.getElementById('cinp');
+      const msg = (inp?.value || '').trim();
+      if (!msg) return;
+      inp.value = '';
+      chatLoading = true;
+      const sbtn = document.getElementById('sbtn');
+      if (sbtn) sbtn.disabled = true;
+
+      chatHistory.push({ role: 'user', content: msg });
+
+      const ms = document.getElementById('cmsgs');
+      if (ms) {
+        ms.innerHTML = chatHistory.map(bubble).join('') + `
+    <div class="cr ai"><div class="cav ai">✦</div><div class="cbub ai"><div class="typing"><span></span><span></span><span></span></div></div></div>`;
+        scrollChat();
+      }
+
+      // Build context fresh from JSON db every time
+      const contacts = getContacts();
+      const dbJSON = JSON.stringify({ contacts }, null, 2);
+
+      const sys = `You are ConnectVault AI. You have direct access to the user's contacts database in JSON format below.
+Answer questions about their contacts accurately and helpfully.
+
+IMPORTANT RULES:
+- If asked for a phone number, email, or any contact detail, look it up in the JSON and return it directly
+- If a contact exists in the JSON, always find them — do fuzzy name matching
+- If a contact does NOT exist, clearly say so and suggest adding them
+- Format responses clearly with name, relevant details, and contact info
+- Be concise (under 250 words) unless asked for more
+
+CONTACTS DATABASE (JSON):
+${dbJSON}`;
+
+      const history = chatHistory.slice(-9, -1).map(m => ({
+        role: m.role === 'ai' ? 'assistant' : 'user',
+        content: m.content
+      }));
+
+      try {
+        const res = await fetch('http://localhost:8000/ai/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: msg,
+            history: history
+          }),
+        });
+        const d = await res.json();
+        if (!res.ok) {
+          throw new Error(d.detail || 'Server error');
+        }
+        const reply = d.reply || 'Sorry, no response received.';
+        chatHistory.push({ role: 'ai', content: reply });
+      } catch (e) {
+        chatHistory.push({ role: 'ai', content: '⚠️ Error: ' + e.message });
+      }
+
+      chatLoading = false;
+      if (sbtn) sbtn.disabled = false;
+      const el = document.getElementById('cmsgs');
+      if (el) { el.innerHTML = chatHistory.map(bubble).join(''); scrollChat(); }
+    }
+
+    // ══════════════════════════════════════════════════════
+    // HELPERS
+    // ══════════════════════════════════════════════════════
+    function showToast(msg, type = 'ok') {
+      const t = document.getElementById('toast-el');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function emptyEl(title, sub) {
+      return `<div class="empty"><div class="empty-t">${title}</div><div class="empty-s">${sub}</div></div>`;
+    }
+
+    // ══════════════════════════════════════════════════════
+    // BOOT
+    // ══════════════════════════════════════════════════════
+    (async function init() {
+      await updateContactCount();
+      go('dashboard');
+    })();
+  </script>
+</body>
+
+</html>
